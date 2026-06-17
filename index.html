@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carey Meetings &amp; Events — Event Intake Form</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f4f2; color: #1a1a1a; font-size: 15px; line-height: 1.6; padding: 2rem 1rem; }
+    .form-wrap { max-width: 740px; margin: 0 auto; }
+
+    .form-header { background: #fff; border: 1px solid #e0dfd8; border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 20px; }
+    .form-header img { flex-shrink: 0; width: 80px; height: 80px; object-fit: contain; border-radius: 6px; }
+    .form-header h1 { font-size: 20px; font-weight: 600; color: #0d2b52; margin-bottom: 4px; }
+    .form-header p { font-size: 13px; color: #555; margin: 0; }
+    .form-header .notice { font-size: 12px; color: #c0392b; font-weight: 600; margin-top: 4px; }
+
+    .section { background: #fff; border: 1px solid #e0dfd8; border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 1.25rem; }
+    .section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: #888; margin: 0 0 1.25rem; display: flex; align-items: center; gap: 7px; }
+    .section-title svg { flex-shrink: 0; }
+
+    .field { margin-bottom: 1.1rem; }
+    .field:last-child { margin-bottom: 0; }
+    label, .field-label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 5px; }
+    input[type="text"], input[type="date"], input[type="number"], input[type="email"], input[type="tel"], textarea, select {
+      width: 100%; padding: 9px 12px; border: 1px solid #d0cfc8; border-radius: 8px; font-size: 14px; font-family: inherit; color: #1a1a1a; background: #fff; transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #0d2b52; box-shadow: 0 0 0 3px rgba(13,43,82,0.08); }
+    textarea { resize: vertical; min-height: 80px; }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    @media (max-width: 560px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+
+    .cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+    .cb-item { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; padding: 3px 0; }
+    .cb-item input[type="checkbox"] { width: 16px; height: 16px; flex-shrink: 0; accent-color: #0d2b52; cursor: pointer; }
+
+    .radio-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+    .radio-item { display: flex; align-items: center; gap: 7px; font-size: 14px; cursor: pointer; }
+    .radio-item input[type="radio"] { width: 16px; height: 16px; accent-color: #0d2b52; cursor: pointer; }
+
+    .conditional { display: none; margin-top: 12px; }
+    .conditional.show { display: block; }
+
+    .sub-panel { background: #f8f7f5; border: 1px solid #e0dfd8; border-radius: 8px; padding: 14px 16px; margin-top: 10px; }
+    .sub-panel .field:last-child { margin-bottom: 0; }
+
+    .airport-card { background: #f8f7f5; border: 1px solid #e0dfd8; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+    .airport-card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .airport-card-hdr span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #888; }
+    .remove-btn { background: transparent; border: 1px solid #d0cfc8; color: #888; cursor: pointer; font-size: 13px; padding: 3px 10px; border-radius: 6px; font-family: inherit; }
+    .add-btn { width: 100%; background: transparent; border: 1px dashed #b0afa8; color: #666; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-family: inherit; margin-top: 4px; }
+    .add-btn:hover { background: #f0eeea; }
+
+    .tech-item { border: 1px solid #e0dfd8; border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; background: #fff; }
+    .tech-item:last-child { margin-bottom: 0; }
+    .tech-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .tech-label { font-size: 14px; color: #1a1a1a; flex: 1; font-weight: 500; }
+    .tech-radios { display: flex; gap: 14px; flex-shrink: 0; }
+    .tech-detail { margin-top: 12px; }
+
+    .coord-sub { background: #f8f7f5; border: 1px solid #e0dfd8; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .coord-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .coord-label { font-size: 13px; font-weight: 600; color: #555; min-width: 130px; flex-shrink: 0; }
+    .coord-count { width: 90px !important; }
+
+    .divider { border: none; border-top: 1px solid #e0dfd8; margin: 1.25rem 0; }
+    .help { font-size: 12px; color: #999; margin-top: 4px; }
+    .req { color: #c0392b; margin-left: 2px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; margin-left: 8px; background: #e8f0fb; color: #1a5cb8; vertical-align: middle; }
+    .link-btn { display: inline-block; font-size: 13px; color: #185FA5; text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; margin-top: 4px; }
+
+    .submit-row { display: flex; justify-content: flex-end; gap: 12px; margin-top: 1.5rem; padding-bottom: 1rem; }
+    .btn-secondary { background: #fff; border: 1px solid #d0cfc8; color: #555; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-size: 14px; font-family: inherit; }
+    .btn-primary { background: #0d2b52; color: #fff; border: none; padding: 10px 28px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; font-family: inherit; }
+    .btn-primary:hover { background: #163d73; }
+
+    @media print { body { background: #fff; padding: 0; } .section { border: 1px solid #ccc; } .submit-row { display: none; } }
+  </style>
+</head>
+<body>
+<div class="form-wrap">
+
+  <!-- Header -->
+  <div class="form-header">
+    <img src="data:image/jpeg;base64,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" alt="Carey International">
+    <div>
+      <h1>Meetings &amp; Events &mdash; Event Intake</h1>
+      <p>Complete all required fields before submitting. Fields marked <span style="color:#c0392b">*</span> are required.</p>
+      <p class="notice">&#9432; Event details should be submitted 60 days in advance.</p>
+    </div>
+  </div>
+
+  <!-- 1. Event Overview -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Event Overview
+    </div>
+    <div class="field"><label>Event name <span class="req">*</span></label><input type="text" placeholder="e.g. USGA US Open 2026 — Client Transportation"></div>
+    <div class="two-col">
+      <div class="field"><label>Event start date <span class="req">*</span></label><input type="date"></div>
+      <div class="field"><label>Event end date <span class="req">*</span></label><input type="date"></div>
+    </div>
+    <div class="field"><label>Event location / city <span class="req">*</span></label><input type="text" placeholder="City, State"></div>
+    <div class="two-col">
+      <div class="field"><label>Client / account name</label><input type="text" placeholder="Client or company name"></div>
+      <div class="field"><label>Account number</label><input type="text" placeholder="Account number"></div>
+    </div>
+    <div class="field"><label>Primary Account Contact <span class="req">*</span></label><input type="text" placeholder="Name, title"></div>
+    <div class="two-col">
+      <div class="field"><label>Phone <span class="req">*</span></label><input type="tel" placeholder="e.g. 202-555-0100"></div>
+      <div class="field"><label>Email <span class="req">*</span></label><input type="email" placeholder="email@company.com"></div>
+    </div>
+  </div>
+
+  <!-- 2. Service Type -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M20 12h2M2 12h2M12 20v2M12 2v2"/></svg>
+      How to Service the Event
+      <span class="badge">select all that apply</span>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item"><input type="checkbox"> Subsidiary</label>
+      <label class="cb-item"><input type="checkbox"> Franchise</label>
+      <label class="cb-item"><input type="checkbox"> Alliance partner</label>
+      <label class="cb-item"><input type="checkbox"> Farm out (In State)</label>
+      <label class="cb-item"><input type="checkbox"> Farm out (Out of State)</label>
+      <label class="cb-item"><input type="checkbox"> Courtesy fleet</label>
+      <label class="cb-item"><input type="checkbox"> Rental vehicle</label>
+      <label class="cb-item"><input type="checkbox"> Temporary driver</label>
+      <label class="cb-item"><input type="checkbox"> Contract driver</label>
+    </div>
+    <div class="field" style="margin-top:14px;margin-bottom:0;"><label>Notes on service arrangement</label><textarea placeholder="Partner name, vendor contact, or any special arrangement details..."></textarea></div>
+  </div>
+
+  <!-- 3. Airport Transportation -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.5 19.79 19.79 0 01.22 4.32 2 2 0 012.22 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91"/><path d="M16 3l5 5-1.5 1.5-2-2-5 4.5-1-1 4.5-5-2-2L16 3z"/></svg>
+      Airport Transportation
+    </div>
+    <div class="field">
+      <label>Will transportation involve airport pick-ups or drop-offs? <span class="req">*</span></label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="airport" onchange="tog('airport-detail','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="airport" onchange="tog('airport-detail','')"> No</label>
+      </div>
+    </div>
+    <div class="conditional" id="airport-detail">
+      <label class="field-label" style="margin-bottom:10px;">Airport details <span class="req">*</span></label>
+      <div id="airport-list">
+        <div class="airport-card">
+          <div class="airport-card-hdr"><span>Airport 1</span><button class="remove-btn" onclick="removeAirport(this)">Remove</button></div>
+          <div class="field"><label>Airport name</label><input type="text" placeholder="e.g. Philadelphia International Airport"></div>
+          <div class="field"><label>IATA code</label><input type="text" placeholder="e.g. PHL" style="width:120px;"></div>
+          <div class="field">
+            <label>Airport permit required?</label>
+            <div class="radio-row">
+              <label class="radio-item"><input type="radio" name="apermit_1"> Yes</label>
+              <label class="radio-item"><input type="radio" name="apermit_1"> No</label>
+              <label class="radio-item"><input type="radio" name="apermit_1"> TBD / Unknown</label>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Airport greeter required?</label>
+            <div class="radio-row">
+              <label class="radio-item"><input type="radio" name="greeter_1" onchange="showGreeter(this)"> Yes</label>
+              <label class="radio-item"><input type="radio" name="greeter_1" onchange="hideGreeter(this)"> No</label>
+            </div>
+            <div class="conditional" id="greeter-detail-1"><textarea placeholder="Greeter name, badge requirements, meet-and-greet instructions, signage needs..."></textarea></div>
+          </div>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addAirport()">+ Add another airport</button>
+    </div>
+  </div>
+
+  <!-- 4. Technical & Operational Needs -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      Technical &amp; Operational Needs
+    </div>
+
+    <!-- Carey office -->
+    <div class="tech-item">
+      <div class="tech-row">
+        <span class="tech-label">Carey office set up on location required?</span>
+        <div class="tech-radios">
+          <label class="radio-item"><input type="radio" name="office" onchange="tog('office-detail','show')"> Yes</label>
+          <label class="radio-item"><input type="radio" name="office" onchange="tog('office-detail','')"> No</label>
+        </div>
+      </div>
+      <div class="conditional tech-detail" id="office-detail">
+        <textarea placeholder="Space requirements, equipment needs, on-site hours, staffing..."></textarea>
+        <div class="sub-panel" style="margin-top:12px;">
+          <div class="field">
+            <label>Was IT / Charlie Majane notified?</label>
+            <div class="radio-row">
+              <label class="radio-item"><input type="radio" name="it-notified" onchange="tog('it-notified-date','show')"> Yes</label>
+              <label class="radio-item"><input type="radio" name="it-notified" onchange="tog('it-notified-date','')"> No</label>
+            </div>
+            <div class="conditional" id="it-notified-date">
+              <div class="field" style="margin-top:10px;margin-bottom:0;"><label>Date notified</label><input type="date"></div>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Will drivers utilize Carey two-way application?</label>
+            <div class="radio-row">
+              <label class="radio-item"><input type="radio" name="twoway-app" onchange="tog('twoway-detail','show')"> Yes</label>
+              <label class="radio-item"><input type="radio" name="twoway-app" onchange="tog('twoway-detail','')"> No</label>
+            </div>
+            <div class="conditional" id="twoway-detail">
+              <div class="sub-panel" style="margin-top:10px;">
+                <div class="field" style="margin-bottom:0;">
+                  <label>Was Ron Hoye notified?</label>
+                  <div class="radio-row">
+                    <label class="radio-item"><input type="radio" name="ron-notified" onchange="tog('ron-notified-date','show')"> Yes</label>
+                    <label class="radio-item"><input type="radio" name="ron-notified" onchange="tog('ron-notified-date','')"> No</label>
+                  </div>
+                  <div class="conditional" id="ron-notified-date">
+                    <div class="field" style="margin-top:10px;margin-bottom:0;"><label>Date notified</label><input type="date"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chauffeur training -->
+    <div class="tech-item">
+      <div class="tech-row">
+        <span class="tech-label">Chauffeur training required?</span>
+        <div class="tech-radios">
+          <label class="radio-item"><input type="radio" name="training" onchange="tog('training-detail','show')"> Yes</label>
+          <label class="radio-item"><input type="radio" name="training" onchange="tog('training-detail','')"> No</label>
+        </div>
+      </div>
+      <div class="conditional tech-detail" id="training-detail"><textarea placeholder="Training scope, location, timing, number of chauffeurs, specific requirements..."></textarea></div>
+    </div>
+
+    <!-- Coordinator -->
+    <div class="tech-item">
+      <div class="tech-row">
+        <span class="tech-label">Carey coordinator required to manage transportation?</span>
+        <div class="tech-radios">
+          <label class="radio-item"><input type="radio" name="coordinator" onchange="tog('coordinator-detail','show')"> Yes</label>
+          <label class="radio-item"><input type="radio" name="coordinator" onchange="tog('coordinator-detail','')"> No</label>
+        </div>
+      </div>
+      <div class="conditional tech-detail" id="coordinator-detail">
+        <div class="coord-sub">
+          <div class="coord-row"><span class="coord-label">Coordinator type</span><div class="radio-row"><label class="radio-item"><input type="radio" name="coord-type"> On site</label><label class="radio-item"><input type="radio" name="coord-type"> Off site</label><label class="radio-item"><input type="radio" name="coord-type"> Both</label></div></div>
+          <div class="coord-row"><span class="coord-label">Number required</span><input class="coord-count" type="number" min="1" step="1" placeholder="e.g. 2"></div>
+          <div><label class="field-label">Additional coordinator notes</label><textarea placeholder="Reporting structure, hours of coverage, responsibilities..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Farm out agreement -->
+    <div class="tech-item">
+      <div class="tech-row">
+        <span class="tech-label">Farm out agreement required?</span>
+        <div class="tech-radios">
+          <label class="radio-item"><input type="radio" name="farmout" onchange="tog('farmout-detail','show')"> Yes</label>
+          <label class="radio-item"><input type="radio" name="farmout" onchange="tog('farmout-detail','')"> No</label>
+          <label class="radio-item"><input type="radio" name="farmout"> TBD</label>
+        </div>
+      </div>
+      <div class="conditional tech-detail" id="farmout-detail">
+        <textarea placeholder="Vendor name, agreement type, scope of services being farmed out, estimated volume..."></textarea>
+        <div class="sub-panel" style="margin-top:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Was Legal / Nathaniel Wilson notified?</label>
+            <div class="radio-row">
+              <label class="radio-item"><input type="radio" name="legal-farmout" onchange="tog('legal-farmout-date','show')"> Yes</label>
+              <label class="radio-item"><input type="radio" name="legal-farmout" onchange="tog('legal-farmout-date','')"> No</label>
+            </div>
+            <div class="conditional" id="legal-farmout-date">
+              <div class="field" style="margin-top:10px;margin-bottom:0;"><label>Date notified</label><input type="date"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Permitting -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+      Permitting
+    </div>
+    <div class="field">
+      <label>Will the event require a special transportation permit? <span class="req">*</span></label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="permit" onchange="tog('permit-detail','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="permit" onchange="tog('permit-detail','')"> No</label>
+        <label class="radio-item"><input type="radio" name="permit" onchange="tog('permit-detail','')"> Unknown / TBD</label>
+      </div>
+    </div>
+    <div class="conditional" id="permit-detail"><label class="field-label">Permit details</label><textarea placeholder="Jurisdiction, permit type, issuing authority, or any known requirements..."></textarea></div>
+    <hr class="divider">
+    <div class="field" style="margin-bottom:0;">
+      <label>Will the client reimburse Carey for permitting or legal work costs? <span class="req">*</span></label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="reimburse" onchange="tog('reimburse-detail','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="reimburse" onchange="tog('reimburse-detail','')"> No</label>
+        <label class="radio-item"><input type="radio" name="reimburse" onchange="tog('reimburse-detail','show')"> Partial / TBD</label>
+      </div>
+      <div class="conditional" id="reimburse-detail"><textarea placeholder="Describe reimbursable scope, amounts, or conditions..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- 6. Statement of Work -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Statement of Work / Program Estimate
+    </div>
+    <div class="field">
+      <label>Upload file or paste details below <span class="req">*</span></label>
+      <input type="file" style="margin-bottom:10px;">
+      <textarea style="min-height:110px;" placeholder="Paste or describe scope of transportation services — vehicle types, trip counts, daily schedule, special requirements, VIP handling, etc."></textarea>
+      <p class="help">Be specific — this will inform the agreement and billing.</p>
+    </div>
+  </div>
+
+  <!-- 7. Insurance -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Insurance Requirements
+    </div>
+    <div class="field"><label>Client-specified insurance requirements</label><textarea placeholder="Coverage types, minimum limits, additional insured requirements, etc."></textarea></div>
+
+    <hr class="divider">
+
+    <!-- General COI -->
+    <div class="field">
+      <label>Client requests Carey&rsquo;s General Certificate of Insurance?</label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="gen-coi" onchange="tog('gen-coi-link','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="gen-coi" onchange="tog('gen-coi-link','')"> No</label>
+      </div>
+      <div class="conditional" id="gen-coi-link">
+        <div class="sub-panel" style="margin-top:10px;">
+          <p style="font-size:13px;color:#555;">Visit the <a href="https://www.cobblestonecontract.com" target="_blank" style="color:#185FA5;font-weight:600;">Cobblestone website</a> to obtain the Certificate of Insurance.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Additional insured COI -->
+    <div class="field">
+      <label>Client requests specific Certificate of Insurance naming them as an additional insured?</label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="add-insured" onchange="tog('add-insured-detail','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="add-insured" onchange="tog('add-insured-detail','')"> No</label>
+      </div>
+      <div class="conditional" id="add-insured-detail">
+        <div class="sub-panel">
+          <div class="field" style="margin-bottom:0;">
+            <label>Was Legal / Nathaniel Wilson notified?</label>
+            <div class="radio-row">
+              <label class="radio-item"><input type="radio" name="legal-insured" onchange="tog('legal-insured-date','show')"> Yes</label>
+              <label class="radio-item"><input type="radio" name="legal-insured" onchange="tog('legal-insured-date','')"> No</label>
+            </div>
+            <div class="conditional" id="legal-insured-date">
+              <div class="field" style="margin-top:10px;margin-bottom:0;"><label>Date notified</label><input type="date"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Vendor insurance -->
+    <div class="field">
+      <label>Was vendor insurance certificate received?</label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="vendor-ins" onchange="tog('vendor-ins-detail','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="vendor-ins" onchange="tog('vendor-ins-detail','')"> No</label>
+      </div>
+      <div class="conditional" id="vendor-ins-detail">
+        <div class="sub-panel">
+          <div class="field">
+            <label>Was Carey named as an additional insured?</label>
+            <div class="radio-row">
+              <label class="radio-item"><input type="radio" name="carey-insured"> Yes</label>
+              <label class="radio-item"><input type="radio" name="carey-insured"> No</label>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field"><label>Effective date</label><input type="date"></div>
+            <div class="field"><label>Expiration date</label><input type="date"></div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Automobile insurance policy amount ($)</label>
+            <input type="number" placeholder="0.00" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Financials -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Financials &amp; Billing
+    </div>
+    <div class="two-col">
+      <div class="field"><label>Anticipated revenue ($) <span class="req">*</span></label><input type="number" placeholder="0.00" min="0" step="0.01"></div>
+      <div class="field"><label>Revenue confidence</label>
+        <select><option value="">— Select —</option><option>Confirmed</option><option>Estimated</option><option>Pending client approval</option></select>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="field">
+      <label>Will a deposit be collected? <span class="req">*</span></label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="deposit" onchange="tog('deposit-detail','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="deposit" onchange="tog('deposit-detail','')"> No</label>
+      </div>
+    </div>
+    <div class="conditional" id="deposit-detail">
+      <div class="two-col">
+        <div class="field"><label>Deposit amount ($)</label><input type="number" placeholder="0.00" min="0" step="0.01"></div>
+        <div class="field"><label>Deposit due date</label><input type="date"></div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="two-col">
+      <div class="field"><label>Invoice due date <span class="req">*</span></label><input type="date"></div>
+      <div class="field"><label>Expected payment receipt date</label><input type="date"></div>
+    </div>
+    <div class="field">
+      <label>Provide summary of payment terms / notes</label>
+      <textarea placeholder="Describe payment terms, conditions, method of payment, installment schedule, etc."></textarea>
+    </div>
+    <hr class="divider">
+    <div class="field" style="margin-bottom:0;">
+      <label>Payment terms / notes / deposit / invoice due date / payment due date confirmed with Ron Hoye / Georgia Grover?</label>
+      <div class="radio-row">
+        <label class="radio-item"><input type="radio" name="billing-confirmed" onchange="tog('billing-confirmed-date','show')"> Yes</label>
+        <label class="radio-item"><input type="radio" name="billing-confirmed" onchange="tog('billing-confirmed-date','')"> No</label>
+      </div>
+      <div class="conditional" id="billing-confirmed-date">
+        <div class="field" style="margin-top:10px;margin-bottom:0;"><label>Date confirmed</label><input type="date"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Internal Notes -->
+  <div class="section">
+    <div class="section-title">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Internal Notes
+    </div>
+    <div class="field" style="margin-bottom:0;"><label>Additional notes or flags for the team</label><textarea placeholder="Client sensitivities, coordination flags, follow-up items..."></textarea></div>
+  </div>
+
+  <div class="submit-row">
+    <button class="btn-secondary" onclick="clearForm()">Clear form</button>
+    <button class="btn-primary" onclick="submitForm()">Submit Intake</button>
+  </div>
+
+</div>
+
+<script>
+  var airportCount = 1;
+
+  function tog(id, cls) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'conditional' + (cls ? ' ' + cls : '');
+  }
+
+  function showGreeter(r) {
+    var d = r.closest('.airport-card').querySelector('[id^="greeter-detail"]');
+    if (d) d.className = 'conditional show';
+  }
+  function hideGreeter(r) {
+    var d = r.closest('.airport-card').querySelector('[id^="greeter-detail"]');
+    if (d) d.className = 'conditional';
+  }
+
+  function addAirport() {
+    airportCount++;
+    var n = airportCount;
+    var list = document.getElementById('airport-list');
+    var card = document.createElement('div'); card.className = 'airport-card';
+    card.innerHTML =
+      '<div class="airport-card-hdr"><span>Airport ' + n + '</span><button class="remove-btn" onclick="removeAirport(this)">Remove</button></div>' +
+      '<div class="field"><label>Airport name</label><input type="text" placeholder="Airport name"></div>' +
+      '<div class="field"><label>IATA code</label><input type="text" placeholder="e.g. LAX" style="width:120px;"></div>' +
+      '<div class="field"><label>Airport permit required?</label><div class="radio-row"><label class="radio-item"><input type="radio" name="apermit_' + n + '"> Yes</label><label class="radio-item"><input type="radio" name="apermit_' + n + '"> No</label><label class="radio-item"><input type="radio" name="apermit_' + n + '"> TBD / Unknown</label></div></div>' +
+      '<div class="field" style="margin-bottom:0;"><label>Airport greeter required?</label><div class="radio-row"><label class="radio-item"><input type="radio" name="greeter_' + n + '" onchange="showGreeter(this)"> Yes</label><label class="radio-item"><input type="radio" name="greeter_' + n + '" onchange="hideGreeter(this)"> No</label></div><div class="conditional" id="greeter-detail-' + n + '"><textarea placeholder="Greeter details..."></textarea></div></div>';
+    list.appendChild(card);
+  }
+
+  function removeAirport(btn) {
+    var list = document.getElementById('airport-list');
+    if (list.children.length > 1) {
+      btn.closest('.airport-card').remove();
+      list.querySelectorAll('.airport-card').forEach(function(c, i) {
+        c.querySelector('.airport-card-hdr span').textContent = 'Airport ' + (i + 1);
+      });
+    }
+  }
+
+  function clearForm() {
+    if (confirm('Clear all form fields?')) {
+      document.querySelectorAll('input[type="text"],input[type="date"],input[type="number"],input[type="email"],input[type="tel"],textarea,select').forEach(function(el) { el.value = ''; });
+      document.querySelectorAll('input[type="checkbox"],input[type="radio"]').forEach(function(el) { el.checked = false; });
+      document.querySelectorAll('.conditional').forEach(function(el) { el.className = 'conditional'; });
+      var list = document.getElementById('airport-list');
+      while (list.children.length > 1) list.lastChild.remove();
+      airportCount = 1;
+    }
+  }
+
+  function submitForm() {
+    var n = document.querySelector('input[type="text"]').value.trim();
+    if (!n) { alert('Please enter an event name before submitting.'); return; }
+    alert('Intake form submitted for: ' + n + '\n\nThank you — the Carey Meetings & Events team will follow up shortly.');
+  }
+</script>
+</body>
+</html>
